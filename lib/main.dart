@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 
 const brandGreen = Color(0xFF124B3B);
 const softGreen = Color(0xFFEAF2ED);
@@ -171,22 +173,39 @@ class _RiderHomePageState extends State<RiderHomePage> {
         ),
         const SizedBox(height: 18),
         Container(
-          height: 150,
+          height: 210,
           decoration: BoxDecoration(
-            color: softGreen,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: const Color(0xFFDCE5DE)),
           ),
-          child: const Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.map_outlined, color: brandGreen, size: 42),
-              SizedBox(height: 8),
-              Text('مكان الخريطة هيظهر هنا بعد ربط الخرائط',
-                  style: TextStyle(color: brandGreen, fontWeight: FontWeight.w600)),
-              SizedBox(height: 4),
-              Text('المنوفية', style: TextStyle(color: Colors.black54)),
-            ],
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(19),
+            child: FlutterMap(
+              options: const MapOptions(
+                initialCenter: LatLng(30.5503, 31.0106),
+                initialZoom: 14.5,
+              ),
+              children: [
+                TileLayer(
+                  urlTemplate: 'https://openstreetmap.org{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.darb.app',
+                ),
+                const MarkerLayer(
+                  markers: [
+                    Marker(
+                      point: LatLng(30.5503, 31.0106),
+                      width: 45,
+                      height: 45,
+                      child: Icon(
+                        Icons.location_on,
+                        color: brandGreen,
+                        size: 40,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 18),
